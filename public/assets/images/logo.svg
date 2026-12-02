@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" role="img" aria-label="CareConnect Logo">
+  <defs>
+    <linearGradient id="ccLogoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B63CE"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="12" fill="url(#ccLogoGrad)"/>
+  <path d="M22 10V34M10 22H34" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M12.5 22H17L19.5 16L22.5 28L25 22H31.5" stroke="#99F6E4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temporary storage
+storage/logs/*.log
+*.log
+
+# Dependencies (if Composer is ever added later)
+/vendor/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

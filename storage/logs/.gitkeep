@@ -1,0 +1,1 @@
+# Keep storage/logs directory tracked while ignoring *.log files

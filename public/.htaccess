@@ -1,0 +1,16 @@
+# Public Web Root Routing & Hardening
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Deny access to dotfiles if placed inside public/
+    RewriteRule ^\. - [F,L]
+
+    # Serve existing static assets (CSS, JS, images) directly
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Forward all application routes to the Front Controller
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>

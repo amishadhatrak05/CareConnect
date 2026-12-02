@@ -1,0 +1,18 @@
+# Root Apache Security Rules
+# Prevents direct HTTP access to private directories and configuration files
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block hidden files (.env, .gitignore, .git) and sensitive folders
+    RewriteRule ^(\.env|\.git|config|controllers|models|views|database|storage)(/|$) - [F,L,NC]
+
+    # Route any remaining root requests into public/
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^(\.env|\.env\.example|\.gitignore|composer\.json|README\.md)$">
+    Require all denied
+</FilesMatch>
