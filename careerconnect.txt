@@ -1,0 +1,12 @@
+How to Run & Inspect CareConnect Locally Right Now
+
+With XAMPP MySQL running on port 3307, run this in your VS Code terminal inside C:\Users\amish\.gemini\antigravity\scratch\CareConnect:
+
+powershell
+C:\xampp\php\php.exe -S 127.0.0.1:8000 -t public
+
+Then open http://127.0.0.1:8000 in your browser and test with the fictional demo accounts (quick-fill buttons are also on the login page):
+
+Patient: patient@careconnect.test / Patient@123
+Doctor: doctor@careconnect.test / Doctor@123
+Admin: admin@careconnect.test / Admin@123

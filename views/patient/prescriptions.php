@@ -3,17 +3,18 @@
  * Patient Prescriptions View
  */
 $rxBadge = [
-    'active'       => 'text-bg-success',
-    'completed'    => 'text-bg-secondary',
-    'discontinued' => 'text-bg-danger',
+    'active'       => 'cc-badge-success',
+    'completed'    => 'cc-badge-secondary',
+    'discontinued' => 'cc-badge-danger',
 ];
 ?>
 <div class="cc-card p-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="cc-card-header">
         <div>
-            <h2 class="h6 fw-bold mb-0">Prescriptions</h2>
+            <h2 class="h6 fw-bold mb-0 cc-heading"><i class="bi bi-capsule text-primary me-2"></i>Prescriptions</h2>
             <div class="small text-muted">Medications, dosages, prescribing doctor, and remaining refills</div>
         </div>
+        <span class="cc-badge cc-badge-primary cc-tabular"><?= e((string) count($prescriptions)) ?> total</span>
     </div>
 
     <?php if (!empty($prescriptions)): ?>
@@ -34,21 +35,26 @@ $rxBadge = [
                     <?php foreach ($prescriptions as $rx): ?>
                         <tr>
                             <td class="fw-semibold">
-                                <i class="bi bi-capsule text-primary me-1"></i><?= e($rx['medicine_name']) ?>
-                                <?php if ((int) $rx['is_sample'] === 1): ?>
-                                    <span class="badge text-bg-light border text-muted ms-1">Sample</span>
-                                <?php endif; ?>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cc-avatar-sm"><i class="bi bi-capsule"></i></span>
+                                    <div>
+                                        <div><?= e($rx['medicine_name']) ?></div>
+                                        <?php if ((int) $rx['is_sample'] === 1): ?>
+                                            <span class="cc-badge cc-badge-secondary" style="padding: 0.1rem 0.45rem;">Sample</span>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
                             </td>
-                            <td><?= e($rx['dosage']) ?></td>
+                            <td class="fw-medium"><?= e($rx['dosage']) ?></td>
                             <td><?= e($rx['frequency']) ?></td>
                             <td>
                                 <div class="fw-semibold"><?= e($rx['doctor_name']) ?></div>
                                 <div class="text-muted"><?= e($rx['doctor_specialty']) ?></div>
                             </td>
-                            <td><span class="badge text-bg-info bg-opacity-10 text-info fw-semibold"><?= e((string) $rx['refills_remaining']) ?> left</span></td>
-                            <td class="text-nowrap"><?= e(date('M d, Y', strtotime($rx['prescribed_date']))) ?></td>
+                            <td><span class="cc-badge cc-badge-teal cc-tabular"><?= e((string) $rx['refills_remaining']) ?> left</span></td>
+                            <td class="text-nowrap cc-tabular"><?= e(date('M d, Y', strtotime($rx['prescribed_date']))) ?></td>
                             <td>
-                                <span class="badge rounded-pill <?= e($rxBadge[$rx['status']] ?? 'text-bg-secondary') ?> text-capitalize">
+                                <span class="cc-badge <?= e($rxBadge[$rx['status']] ?? 'cc-badge-secondary') ?> text-capitalize">
                                     <?= e($rx['status']) ?>
                                 </span>
                             </td>

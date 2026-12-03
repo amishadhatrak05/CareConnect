@@ -3,24 +3,24 @@
  * Admin System Audit Logs View
  */
 $logColors = [
-    'info'    => 'text-bg-primary',
-    'warning' => 'text-bg-warning',
-    'error'   => 'text-bg-danger',
+    'info'    => 'cc-badge-primary',
+    'warning' => 'cc-badge-warning',
+    'error'   => 'cc-badge-danger',
 ];
 ?>
 <div class="cc-card p-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div class="d-flex flex-wrap gap-2">
-            <a href="<?= e(url('/admin/logs')) ?>" class="btn btn-sm <?= $levelFilter === '' ? 'btn-primary' : 'btn-outline-secondary' ?>">
+    <div class="cc-card-header">
+        <div class="cc-filter-pills">
+            <a href="<?= e(url('/admin/logs')) ?>" class="cc-filter-pill cc-tabular <?= $levelFilter === '' ? 'active' : '' ?>">
                 All (<?= e((string) ($logCounts['info'] + $logCounts['warning'] + $logCounts['error'])) ?>)
             </a>
-            <a href="<?= e(url('/admin/logs?level=info')) ?>" class="btn btn-sm <?= $levelFilter === 'info' ? 'btn-primary' : 'btn-outline-primary' ?>">
+            <a href="<?= e(url('/admin/logs?level=info')) ?>" class="cc-filter-pill cc-tabular <?= $levelFilter === 'info' ? 'active' : '' ?>">
                 Info (<?= e((string) $logCounts['info']) ?>)
             </a>
-            <a href="<?= e(url('/admin/logs?level=warning')) ?>" class="btn btn-sm <?= $levelFilter === 'warning' ? 'btn-warning' : 'btn-outline-warning' ?>">
+            <a href="<?= e(url('/admin/logs?level=warning')) ?>" class="cc-filter-pill cc-tabular <?= $levelFilter === 'warning' ? 'active' : '' ?>">
                 Warning (<?= e((string) $logCounts['warning']) ?>)
             </a>
-            <a href="<?= e(url('/admin/logs?level=error')) ?>" class="btn btn-sm <?= $levelFilter === 'error' ? 'btn-danger' : 'btn-outline-danger' ?>">
+            <a href="<?= e(url('/admin/logs?level=error')) ?>" class="cc-filter-pill cc-tabular <?= $levelFilter === 'error' ? 'active' : '' ?>">
                 Error (<?= e((string) $logCounts['error']) ?>)
             </a>
         </div>
@@ -30,7 +30,7 @@ $logColors = [
                 <input type="hidden" name="level" value="<?= e($levelFilter) ?>">
             <?php endif; ?>
             <input type="text" name="q" class="form-control form-control-sm" value="<?= e($search) ?>" placeholder="Search action, message, email...">
-            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+            <button type="submit" class="btn btn-primary btn-sm px-3">Search</button>
         </form>
     </div>
 
@@ -50,19 +50,19 @@ $logColors = [
                 <tbody>
                     <?php foreach ($logs as $log): ?>
                         <tr>
-                            <td class="text-muted text-nowrap"><?= e($log['created_at']) ?></td>
-                            <td><span class="badge <?= e($logColors[$log['level']] ?? 'text-bg-secondary') ?> text-uppercase"><?= e($log['level']) ?></span></td>
+                            <td class="text-muted text-nowrap cc-tabular"><?= e($log['created_at']) ?></td>
+                            <td><span class="cc-badge <?= e($logColors[$log['level']] ?? 'cc-badge-secondary') ?> text-uppercase"><?= e($log['level']) ?></span></td>
                             <td class="fw-semibold text-nowrap"><?= e($log['action']) ?></td>
                             <td>
                                 <?php if (!empty($log['email'])): ?>
-                                    <div class="fw-medium"><?= e($log['full_name']) ?></div>
+                                    <div class="fw-medium text-dark"><?= e($log['full_name']) ?></div>
                                     <div class="text-muted"><?= e($log['email']) ?> (<?= e($log['role']) ?>)</div>
                                 <?php else: ?>
                                     <span class="text-muted">System / Guest</span>
                                 <?php endif; ?>
                             </td>
                             <td><?= e($log['message']) ?></td>
-                            <td class="text-muted"><?= e($log['ip_address'] ?: '—') ?></td>
+                            <td class="text-muted cc-tabular"><?= e($log['ip_address'] ?: '—') ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

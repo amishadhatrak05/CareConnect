@@ -3,10 +3,10 @@
  * Patient Appointments View (Search, Filter, Book, Cancel, View Details)
  */
 $statusBadge = [
-    'upcoming'    => 'text-bg-primary',
-    'in-progress' => 'text-bg-warning',
-    'completed'   => 'text-bg-success',
-    'cancelled'   => 'text-bg-secondary',
+    'upcoming'    => 'cc-badge-primary',
+    'in-progress' => 'cc-badge-warning',
+    'completed'   => 'cc-badge-success',
+    'cancelled'   => 'cc-badge-secondary',
 ];
 ?>
 
@@ -14,8 +14,12 @@ $statusBadge = [
     <!-- Left: Book New Appointment Form -->
     <div class="col-12 col-lg-4">
         <div class="cc-card p-4">
-            <h2 class="h6 fw-bold mb-1"><i class="bi bi-calendar-plus text-primary me-2"></i>Book New Appointment</h2>
-            <p class="small text-muted mb-3">Server checks real-time doctor availability before confirming.</p>
+            <div class="cc-card-header">
+                <div>
+                    <h2 class="h6 fw-bold mb-0 cc-heading"><i class="bi bi-calendar-plus text-primary me-2"></i>Book New Appointment</h2>
+                    <div class="small text-muted">Real-time doctor conflict validation</div>
+                </div>
+            </div>
 
             <form method="POST" action="<?= e(url('/patient/appointments/book')) ?>" class="needs-validation" novalidate>
                 <?= csrfField() ?>
@@ -72,7 +76,7 @@ $statusBadge = [
                 </div>
 
                 <button type="submit" class="btn btn-cc-primary btn-sm w-100 py-2" data-loading-text="Booking...">
-                    Confirm Appointment
+                    <i class="bi bi-check2-circle me-1"></i> Confirm Appointment
                 </button>
             </form>
         </div>
@@ -81,15 +85,22 @@ $statusBadge = [
     <!-- Right: Search, Filter & Appointments List -->
     <div class="col-12 col-lg-8">
         <div class="cc-card p-4">
-            <form method="GET" action="<?= e(url('/patient/appointments')) ?>" class="row g-2 align-items-end mb-4">
+            <div class="cc-card-header">
+                <div>
+                    <h2 class="h6 fw-bold mb-0 cc-heading"><i class="bi bi-calendar2-check text-primary me-2"></i>Your Appointments</h2>
+                    <div class="small text-muted"><?= e((string) count($appointments)) ?> appointment(s) found</div>
+                </div>
+            </div>
+
+            <form method="GET" action="<?= e(url('/patient/appointments')) ?>" class="row g-2 align-items-end mb-4 p-3 rounded-3 bg-light border">
                 <div class="col-12 col-sm-4">
                     <label class="form-label small fw-semibold mb-1">Search Doctor</label>
-                    <input type="text" name="doctor" class="form-control form-control-sm"
+                    <input type="text" name="doctor" class="form-control form-control-sm bg-white"
                            value="<?= e($filters['doctor']) ?>" placeholder="e.g., Vance">
                 </div>
                 <div class="col-6 col-sm-3">
                     <label class="form-label small fw-semibold mb-1">Specialty</label>
-                    <input type="text" name="specialty" list="specialtyOptions" class="form-control form-control-sm"
+                    <input type="text" name="specialty" list="specialtyOptions" class="form-control form-control-sm bg-white"
                            value="<?= e($filters['specialty']) ?>" placeholder="Cardiology">
                     <datalist id="specialtyOptions">
                         <?php foreach ($specialties as $sp): ?>
@@ -99,7 +110,7 @@ $statusBadge = [
                 </div>
                 <div class="col-6 col-sm-3">
                     <label class="form-label small fw-semibold mb-1">Status</label>
-                    <select name="status" class="form-select form-select-sm">
+                    <select name="status" class="form-select form-select-sm bg-white">
                         <option value="">All Statuses</option>
                         <?php foreach (['upcoming', 'in-progress', 'completed', 'cancelled'] as $st): ?>
                             <option value="<?= e($st) ?>" <?= $filters['status'] === $st ? 'selected' : '' ?>><?= e(ucfirst($st)) ?></option>
@@ -108,7 +119,7 @@ $statusBadge = [
                 </div>
                 <div class="col-12 col-sm-2 d-flex gap-1">
                     <button type="submit" class="btn btn-primary btn-sm flex-fill">Filter</button>
-                    <a href="<?= e(url('/patient/appointments')) ?>" class="btn btn-outline-secondary btn-sm" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
+                    <a href="<?= e(url('/patient/appointments')) ?>" class="btn btn-outline-secondary btn-sm bg-white" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
                 </div>
             </form>
 
@@ -127,20 +138,20 @@ $statusBadge = [
                         <tbody>
                             <?php foreach ($appointments as $app): ?>
                                 <tr>
-                                    <td class="fw-semibold text-nowrap">
+                                    <td class="fw-semibold text-nowrap cc-tabular">
                                         <?= e(date('M d, Y', strtotime($app['appointment_date']))) ?><br>
                                         <span class="text-muted fw-normal"><?= e(substr($app['appointment_time'], 0, 5)) ?></span>
                                     </td>
                                     <td>
-                                        <div class="fw-semibold"><?= e($app['doctor_name']) ?></div>
+                                        <div class="fw-semibold text-dark"><?= e($app['doctor_name']) ?></div>
                                         <div class="text-muted"><?= e($app['doctor_specialty']) ?></div>
                                     </td>
                                     <td>
-                                        <div><?= e($app['room']) ?></div>
-                                        <span class="badge text-bg-light border text-capitalize"><?= e($app['mode']) ?></span>
+                                        <div class="fw-medium"><?= e($app['room']) ?></div>
+                                        <span class="cc-badge cc-badge-secondary text-capitalize" style="padding: 0.15rem 0.5rem;"><?= e($app['mode']) ?></span>
                                     </td>
                                     <td>
-                                        <span class="badge rounded-pill <?= e($statusBadge[$app['status']] ?? 'text-bg-secondary') ?> text-capitalize">
+                                        <span class="cc-badge <?= e($statusBadge[$app['status']] ?? 'cc-badge-secondary') ?> text-capitalize">
                                             <?= e($app['status']) ?>
                                         </span>
                                     </td>
@@ -163,9 +174,9 @@ $statusBadge = [
                                 <!-- Appointment Details Modal -->
                                 <div class="modal fade" id="appDetailModal<?= e((string) $app['id']) ?>" tabindex="-1" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title h6 fw-bold">Appointment #<?= e((string) $app['id']) ?> Details</h5>
+                                        <div class="modal-content border-0 shadow">
+                                            <div class="modal-header bg-light">
+                                                <h5 class="modal-title h6 fw-bold cc-heading">Appointment #<?= e((string) $app['id']) ?> Details</h5>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body small">
@@ -173,7 +184,7 @@ $statusBadge = [
                                                     <dt class="col-sm-4 text-muted">Doctor</dt>
                                                     <dd class="col-sm-8 fw-semibold"><?= e($app['doctor_name']) ?> (<?= e($app['doctor_specialty']) ?>)</dd>
                                                     <dt class="col-sm-4 text-muted">Date &amp; Time</dt>
-                                                    <dd class="col-sm-8"><?= e($app['appointment_date']) ?> at <?= e(substr($app['appointment_time'], 0, 5)) ?></dd>
+                                                    <dd class="col-sm-8 cc-tabular"><?= e($app['appointment_date']) ?> at <?= e(substr($app['appointment_time'], 0, 5)) ?></dd>
                                                     <dt class="col-sm-4 text-muted">Location / Mode</dt>
                                                     <dd class="col-sm-8"><?= e($app['room']) ?> (<?= e(ucfirst($app['mode'])) ?>)</dd>
                                                     <dt class="col-sm-4 text-muted">Status</dt>
@@ -183,12 +194,14 @@ $statusBadge = [
                                                 </dl>
                                                 <?php if (!empty($app['clinical_diagnosis'])): ?>
                                                     <hr>
-                                                    <div class="fw-bold text-primary mb-1">Consultation Note</div>
-                                                    <div><strong>Diagnosis:</strong> <?= e($app['clinical_diagnosis']) ?></div>
-                                                    <div><strong>Treatment:</strong> <?= e($app['clinical_treatment']) ?></div>
-                                                    <?php if (!empty($app['clinical_follow_up'])): ?>
-                                                        <div><strong>Follow-up:</strong> <?= e($app['clinical_follow_up']) ?></div>
-                                                    <?php endif; ?>
+                                                    <div class="p-3 rounded-3 bg-light border">
+                                                        <div class="fw-bold text-primary mb-1"><i class="bi bi-journal-medical me-1"></i>Consultation Note</div>
+                                                        <div class="mb-1"><strong>Diagnosis:</strong> <?= e($app['clinical_diagnosis']) ?></div>
+                                                        <div class="mb-1"><strong>Treatment:</strong> <?= e($app['clinical_treatment']) ?></div>
+                                                        <?php if (!empty($app['clinical_follow_up'])): ?>
+                                                            <div><strong>Follow-up:</strong> <?= e($app['clinical_follow_up']) ?></div>
+                                                        <?php endif; ?>
+                                                    </div>
                                                 <?php endif; ?>
                                             </div>
                                         </div>

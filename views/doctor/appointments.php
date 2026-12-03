@@ -3,26 +3,26 @@
  * Doctor Appointments Queue & Status Management
  */
 $statusPill = [
-    'upcoming'    => 'text-bg-primary',
-    'in-progress' => 'text-bg-warning',
-    'completed'   => 'text-bg-success',
-    'cancelled'   => 'text-bg-secondary',
+    'upcoming'    => 'cc-badge-primary',
+    'in-progress' => 'cc-badge-warning',
+    'completed'   => 'cc-badge-success',
+    'cancelled'   => 'cc-badge-secondary',
 ];
 ?>
 <div class="cc-card p-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="cc-card-header">
         <div>
-            <h2 class="h6 fw-bold mb-0">Appointments Queue</h2>
-            <div class="small text-muted">Filter by status or focus on today's consultations</div>
+            <h2 class="h6 fw-bold mb-0 cc-heading"><i class="bi bi-calendar2-week text-primary me-2"></i>Appointments Queue</h2>
+            <div class="small text-muted">Filter consultations or update live statuses</div>
         </div>
-        <div class="d-flex flex-wrap gap-2">
+        <div class="cc-filter-pills">
             <a href="<?= e(url('/doctor/appointments')) ?>"
-               class="btn btn-sm <?= ($statusFilter === '' && !$todayOnly) ? 'btn-primary' : 'btn-outline-secondary' ?>">All</a>
+               class="cc-filter-pill <?= ($statusFilter === '' && !$todayOnly) ? 'active' : '' ?>">All</a>
             <a href="<?= e(url('/doctor/appointments?scope=today')) ?>"
-               class="btn btn-sm <?= $todayOnly ? 'btn-primary' : 'btn-outline-secondary' ?>">Today</a>
+               class="cc-filter-pill <?= $todayOnly ? 'active' : '' ?>">Today</a>
             <?php foreach (['upcoming', 'in-progress', 'completed'] as $st): ?>
                 <a href="<?= e(url('/doctor/appointments?status=' . urlencode($st))) ?>"
-                   class="btn btn-sm text-capitalize <?= $statusFilter === $st ? 'btn-primary' : 'btn-outline-secondary' ?>">
+                   class="cc-filter-pill text-capitalize <?= $statusFilter === $st ? 'active' : '' ?>">
                     <?= e($st) ?>
                 </a>
             <?php endforeach; ?>
@@ -44,20 +44,25 @@ $statusPill = [
                 <tbody>
                     <?php foreach ($appointments as $app): ?>
                         <tr>
-                            <td class="fw-semibold text-nowrap">
+                            <td class="fw-semibold text-nowrap cc-tabular">
                                 <?= e(date('M d, Y', strtotime($app['appointment_date']))) ?><br>
                                 <span class="text-muted fw-normal"><?= e(substr($app['appointment_time'], 0, 5)) ?></span>
                             </td>
                             <td>
-                                <div class="fw-semibold"><?= e($app['patient_name']) ?></div>
-                                <div class="text-muted"><?= e($app['patient_email']) ?></div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cc-avatar-sm"><?= e(strtoupper(substr($app['patient_name'], 0, 2))) ?></span>
+                                    <div>
+                                        <div class="fw-semibold text-dark"><?= e($app['patient_name']) ?></div>
+                                        <div class="text-muted"><?= e($app['patient_email']) ?></div>
+                                    </div>
+                                </div>
                             </td>
                             <td>
-                                <div><?= e($app['room']) ?></div>
-                                <span class="badge text-bg-light border text-capitalize"><?= e($app['mode']) ?></span>
+                                <div class="fw-medium"><?= e($app['room']) ?></div>
+                                <span class="cc-badge cc-badge-secondary text-capitalize" style="padding: 0.15rem 0.5rem;"><?= e($app['mode']) ?></span>
                             </td>
                             <td>
-                                <span class="badge rounded-pill <?= e($statusPill[$app['status']] ?? 'text-bg-secondary') ?> text-capitalize">
+                                <span class="cc-badge <?= e($statusPill[$app['status']] ?? 'cc-badge-secondary') ?> text-capitalize">
                                     <?= e($app['status']) ?>
                                 </span>
                             </td>
@@ -71,7 +76,7 @@ $statusPill = [
                                         <?= csrfField() ?>
                                         <input type="hidden" name="appointment_id" value="<?= e((string) $app['id']) ?>">
                                         <input type="hidden" name="return_to" value="/doctor/appointments">
-                                        <select name="status" class="form-select form-select-sm" style="width: 130px;">
+                                        <select name="status" class="form-select form-select-sm" style="width: 132px;">
                                             <?php foreach (['upcoming', 'in-progress', 'completed'] as $opt): ?>
                                                 <option value="<?= e($opt) ?>" <?= $app['status'] === $opt ? 'selected' : '' ?>><?= e(ucfirst($opt)) ?></option>
                                             <?php endforeach; ?>
@@ -85,9 +90,9 @@ $statusPill = [
                         <!-- Details Modal -->
                         <div class="modal fade" id="docAppModal<?= e((string) $app['id']) ?>" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title h6 fw-bold">Appointment #<?= e((string) $app['id']) ?></h5>
+                                <div class="modal-content border-0 shadow">
+                                    <div class="modal-header bg-light">
+                                        <h5 class="modal-title h6 fw-bold cc-heading">Appointment #<?= e((string) $app['id']) ?></h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                     </div>
                                     <div class="modal-body small">
@@ -97,7 +102,7 @@ $statusPill = [
                                             <dt class="col-sm-4 text-muted">Phone</dt>
                                             <dd class="col-sm-8"><?= e($app['patient_phone'] ?: 'Not provided') ?></dd>
                                             <dt class="col-sm-4 text-muted">Date &amp; Time</dt>
-                                            <dd class="col-sm-8"><?= e($app['appointment_date']) ?> at <?= e(substr($app['appointment_time'], 0, 5)) ?></dd>
+                                            <dd class="col-sm-8 cc-tabular"><?= e($app['appointment_date']) ?> at <?= e(substr($app['appointment_time'], 0, 5)) ?></dd>
                                             <dt class="col-sm-4 text-muted">Room / Mode</dt>
                                             <dd class="col-sm-8"><?= e($app['room']) ?> (<?= e(ucfirst($app['mode'])) ?>)</dd>
                                             <dt class="col-sm-4 text-muted">Patient Notes</dt>

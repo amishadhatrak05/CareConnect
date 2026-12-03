@@ -6,8 +6,12 @@
 <div class="row g-4">
     <div class="col-12 col-lg-4">
         <div class="cc-card p-4">
-            <h2 class="h6 fw-bold mb-1"><i class="bi bi-person-plus text-primary me-2"></i>Add New Patient</h2>
-            <p class="small text-muted mb-3">Register a new patient account directly from the clinic desk.</p>
+            <div class="cc-card-header">
+                <div>
+                    <h2 class="h6 fw-bold mb-0 cc-heading"><i class="bi bi-person-plus text-primary me-2"></i>Add New Patient</h2>
+                    <div class="small text-muted">Register a patient account from clinic desk</div>
+                </div>
+            </div>
 
             <form method="POST" action="<?= e(url('/admin/patients')) ?>" class="needs-validation" novalidate>
                 <?= csrfField() ?>
@@ -56,7 +60,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-cc-primary btn-sm w-100 py-2" data-loading-text="Adding patient...">
-                    Add Patient
+                    <i class="bi bi-plus-circle me-1"></i> Add Patient
                 </button>
             </form>
         </div>
@@ -64,6 +68,13 @@
 
     <div class="col-12 col-lg-8">
         <div class="cc-card p-4">
+            <div class="cc-card-header">
+                <div>
+                    <h2 class="h6 fw-bold mb-0 cc-heading"><i class="bi bi-people-fill text-primary me-2"></i>Patients Directory</h2>
+                    <div class="small text-muted"><?= e((string) count($patients)) ?> patient(s)</div>
+                </div>
+            </div>
+
             <form method="GET" action="<?= e(url('/admin/patients')) ?>" class="d-flex gap-2 mb-4">
                 <input type="text" name="q" class="form-control form-control-sm" value="<?= e($search) ?>"
                        placeholder="Search patients by name, email, phone, or blood group...">
@@ -89,12 +100,17 @@
                             <?php foreach ($patients as $p): ?>
                                 <tr>
                                     <td>
-                                        <div class="fw-semibold"><?= e($p['full_name']) ?></div>
-                                        <div class="text-muted"><?= e($p['email']) ?></div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="cc-avatar-sm"><?= e(strtoupper(substr($p['full_name'], 0, 2))) ?></span>
+                                            <div>
+                                                <div class="fw-semibold text-dark"><?= e($p['full_name']) ?></div>
+                                                <div class="text-muted"><?= e($p['email']) ?></div>
+                                            </div>
+                                        </div>
                                     </td>
-                                    <td><span class="badge text-bg-light border"><?= e($p['blood_group'] ?: 'N/A') ?></span></td>
-                                    <td><?= e($p['phone'] ?: '—') ?></td>
-                                    <td class="text-muted text-nowrap"><?= e(date('M d, Y', strtotime($p['registered_at']))) ?></td>
+                                    <td><span class="cc-badge cc-badge-primary"><?= e($p['blood_group'] ?: 'N/A') ?></span></td>
+                                    <td class="cc-tabular"><?= e($p['phone'] ?: '—') ?></td>
+                                    <td class="text-muted text-nowrap cc-tabular"><?= e(date('M d, Y', strtotime($p['registered_at']))) ?></td>
                                     <td class="text-end">
                                         <button type="button" class="btn btn-sm btn-outline-primary"
                                                 data-bs-toggle="modal" data-bs-target="#adminPatModal<?= e((string) $p['id']) ?>">
@@ -105,9 +121,9 @@
 
                                 <div class="modal fade" id="adminPatModal<?= e((string) $p['id']) ?>" tabindex="-1" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title h6 fw-bold"><?= e($p['full_name']) ?></h5>
+                                        <div class="modal-content border-0 shadow">
+                                            <div class="modal-header bg-light">
+                                                <h5 class="modal-title h6 fw-bold cc-heading"><?= e($p['full_name']) ?></h5>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                             </div>
                                             <div class="modal-body small">
@@ -115,7 +131,7 @@
                                                     <dt class="col-sm-4 text-muted">Email</dt>
                                                     <dd class="col-sm-8"><?= e($p['email']) ?></dd>
                                                     <dt class="col-sm-4 text-muted">DOB / Gender</dt>
-                                                    <dd class="col-sm-8"><?= e($p['date_of_birth'] ?: '—') ?> &bull; <?= e(ucfirst((string) ($p['gender'] ?: '—'))) ?></dd>
+                                                    <dd class="col-sm-8 cc-tabular"><?= e($p['date_of_birth'] ?: '—') ?> &bull; <?= e(ucfirst((string) ($p['gender'] ?: '—'))) ?></dd>
                                                     <dt class="col-sm-4 text-muted">Blood Group</dt>
                                                     <dd class="col-sm-8"><?= e($p['blood_group'] ?: 'N/A') ?></dd>
                                                     <dt class="col-sm-4 text-muted">Allergies</dt>
